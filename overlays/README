@@ -2347,18 +2347,18 @@ Params: addr                    Sets the address for the fan controller. Note
                                 parameters - see "dtoverlay -h i2c-bus"
 
         minpwm                  PWM setting for the fan when the SoC is below
-                                mintemp (range 0-255. default 0)
+                                midtemp (range 0-255. default 0)
         maxpwm                  PWM setting for the fan when the SoC is above
                                 maxtemp (range 0-255. default 255)
         midtemp                 Temperature (in millicelsius) at which the fan
                                 begins to speed up (default 50000)
 
         midtemp_hyst            Temperature delta (in millicelsius) below
-                                mintemp at which the fan will drop to minrpm
+                                midtemp at which the fan will drop to minrpm
                                 (default 2000)
 
         maxtemp                 Temperature (in millicelsius) at which the fan
-                                will be held at maxrpm (default 70000)
+                                will be held at maxrpm (default 75000)
 
         maxtemp_hyst            Temperature delta (in millicelsius) below
                                 maxtemp at which the fan begins to slow down
@@ -4126,6 +4126,8 @@ Params: l1ss                    Enable RC ASPM L1 sub-state support. Requires
                                 requires DMA and MSI addresses to be 32bit.
         mmio-hi                 Move the start of outbound 32bit addresses to
                                 2GB and expand 64bit outbound space to 14GB.
+        no-pwr-ctrl             Disable the regulator on the PCIe 3v3 supply.
+                                This leaves it always enabled.
 
 
 [ The pcf2127-rtc overlay has been deleted. See i2c-rtc. ]
